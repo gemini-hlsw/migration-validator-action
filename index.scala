@@ -1,6 +1,6 @@
 //> using platform js
-//> using toolkit typelevel:0.1.17
-//> using jsModuleKind common
+//> using toolkit typelevel:0.2.0
+//> using jsModuleKind es
 
 import cats.Order.catsKernelOrderingForOrder
 import cats.data.*

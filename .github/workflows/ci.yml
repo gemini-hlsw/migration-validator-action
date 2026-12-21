@@ -8,15 +8,15 @@ jobs:
   check-js:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: 17
-      - uses: coursier/cache-action@v6
+          java-version: 25
+      - uses: coursier/cache-action@v9
       - uses: VirtusLab/scala-cli-setup@main
         with:
-          scala-cli-version: 1.0.5
+          scala-cli-version: 1.20.0
       - run: npm run build
       - run: git diff --quiet index.js
   
@@ -28,7 +28,7 @@ jobs:
           - test-happy-path
           - test-no-changes
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: test
           fetch-depth: 0
@@ -54,7 +54,7 @@ jobs:
           - test-conflicting-duplicate
           - test-conflicting-out-of-order
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: test
           fetch-depth: 0
